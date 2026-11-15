@@ -70,12 +70,13 @@ const ARTIFACTS = [
   {
     n: 5,
     theme: "The Moonshot",
-    status: "idea",
-    title: "Ace-local, deployed",
-    ideas: [
-      "Take my multi-agent market research system from local scripts to a hosted app: agents for scanning, risk, and journaling, a backtest runner, and an eval dashboard that scores each agent's calls.",
-      "The goal is a demo a quant recruiter can click through in two minutes.",
-    ],
+    status: "progress", // "shipped", "progress", or "idea"
+    title: "Coach: calisthenics & MMA progression app",
+    link: "https://bryanhuynh11.github.io/coach/",
+    linkLabel: "Try the live app",
+    reflection:
+      "Week 7 check-in: I switched my moonshot to something I'll use every week, a training app with five skill ladders (push, pull, legs, core, MMA conditioning), meal targets and prep, and an AI coach that sees my levels and saves notes about me to use later. I started with scaffolding rather than features: a plan split into four milestones, a CLAUDE.md for the agent, and a log in the repo. One design choice I'm happy with is that the app decides level-ups with a fixed rule and Claude only coaches, so the core loop stays testable. v0 is live with data saved in the browser. Next is accounts and a database so friends can use it, then a coach that builds weekly programs, checked against an eval set.",
+    tags: ["Next.js", "TypeScript", "Claude API", "GitHub Pages"],
   },
 ];
 
