@@ -169,19 +169,12 @@
   });
 
   /* ---------------- experience ---------------- */
-  // #region agent log
-  fetch('http://127.0.0.1:7469/ingest/2b0bbdf8-d8ba-4c68-840c-f469a0adc704',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'05928d'},body:JSON.stringify({sessionId:'05928d',runId:'pre-fix',hypothesisId:'A',location:'script.js:experience-data',message:'EXPERIENCE points uniqueness',data:{jobs:EXPERIENCE.map((x)=>({role:x.role,org:x.org,pointCount:x.points.length,uniqueCount:new Set(x.points).size,duplicates:x.points.filter((p,i)=>x.points.indexOf(p)!==i)}))},timestamp:Date.now()})}).catch(()=>{});
-  // #endregion
   $("#expList").innerHTML = EXPERIENCE.map((x, i) => `
     <details class="exp glass"${i === 0 ? " open" : ""}>
       <summary><div class="who"><h3>${esc(x.role)}</h3><span class="org">${esc(x.org)}</span></div>
         <span class="when">${esc(x.when)} ${ICONS.chev}</span></summary>
       <ul>${x.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
     </details>`).join("");
-  // #region agent log
-  const expLis=[...document.querySelectorAll("#expList li")].map((li)=>li.textContent);
-  fetch('http://127.0.0.1:7469/ingest/2b0bbdf8-d8ba-4c68-840c-f469a0adc704',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'05928d'},body:JSON.stringify({sessionId:'05928d',runId:'pre-fix',hypothesisId:'B',location:'script.js:experience-dom',message:'Rendered experience list items',data:{liCount:expLis.length,uniqueLiCount:new Set(expLis).size,items:expLis,expListChildCount:$("#expList").children.length},timestamp:Date.now()})}).catch(()=>{});
-  // #endregion
 
   /* ---------------- stack ---------------- */
   $("#stackList").innerHTML = Object.entries(STACK).map(([k, v]) =>
