@@ -137,7 +137,8 @@
     card.id = `artifact-${a.n}`;
     const top = `<div class="artifact-top"><span class="artifact-n">Artifact ${a.n} · ${esc(a.theme)}</span>
       <span class="status ${progress ? "progress" : shipped ? "shipped" : "idea"}">${progress ? "◐ In progress" : shipped ? "▲ Shipped" : "◇ Idea"}</span></div>`;
-    const link = a.link ? `<a class="link-btn" href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.linkLabel || "Open")} ${ICONS.arrow}</a>` : "";
+    const btn = (href, label) => `<a class="link-btn" href="${esc(href)}" target="_blank" rel="noopener">${esc(label || "Open")} ${ICONS.arrow}</a>`;
+    const link = a.link ? btn(a.link, a.linkLabel) + (a.links || []).map((l) => btn(l.href, l.label)).join("") : "";
     const tags = a.tags ? `<div class="chips small">${a.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : "";
     if (shipped) {
       const body = `<span class="reflect-label">Reflection</span><p>${esc(a.reflection || "")}</p>`;
