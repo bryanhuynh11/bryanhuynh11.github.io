@@ -62,3 +62,7 @@ Running log of what I asked the chat AI for and what changed. Newest entries at 
 ## 2026-12-13 — Edge Lab
 - **Asked:** build something quant, then put it on the portfolio.
 - **Added:** `edge-lab/index.html`, a Monte Carlo risk simulator (pass/blow-up odds for a prop eval, drawdown histograms, sizing sweep, expectancy and Kelly, bootstrap from real trades), plus an "Edge Lab" card at the top of Projects in `content.js`.
+
+## 2026-12-13 — Options Lab
+- **Asked:** another quant artifact, with a better UI this time, then add it to the portfolio.
+- **Added:** `options-lab/index.html`, a Black-Scholes pricer and strategy visualizer (presets, editable legs, hover payoff chart, what-if time and volatility, Greeks charts, put-call parity check), plus an "Options Lab" card in Projects.

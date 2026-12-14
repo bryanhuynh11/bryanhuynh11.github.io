@@ -92,6 +92,14 @@ const PROJECTS = [
     links: [{ label: "Try it live", href: "https://bryanhuynh11.github.io/edge-lab/" }],
   },
   {
+    title: "Options Lab",
+    badge: "Live",
+    cats: ["finance", "data"],
+    desc: "An interactive Black-Scholes pricer and strategy visualizer. Pick a strategy (spreads, straddles, iron condors, butterflies) or build your own legs, then move spot, implied volatility, time and rates to see the payoff, probability of profit, breakevens, and position Greeks update live. A what-if mode fast-forwards time and shifts volatility to show theta decay and vega, with a live put-call parity check.",
+    stack: ["JavaScript", "Black-Scholes", "Options Greeks", "SVG"],
+    links: [{ label: "Try it live", href: "https://bryanhuynh11.github.io/options-lab/" }],
+  },
+  {
     title: "ACE PO3",
     badge: "Open source",
     cats: ["finance"],
