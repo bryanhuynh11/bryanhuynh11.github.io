@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phở Rush</title>
+<meta name="claude:search" content="A fast cooking arcade game set at a night-market phở stall. Customers arrive with orders, and you build each bowl by choosing broth, meat and toppings, then serve it before their patience runs out, earning tips and streak bonuses across a two-minute shift. Lantern-lit night scene with illustrated customers, a layered soup bowl and bilingual Vietnamese and English ingredient labels. Similar to diner-dash style order games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#0f2833;--night2:#163845;--red:#e2402f;--red2:#b52a1f;--amber:#f2b441;--paper:#fff6e6;--wood:#6e3f22;--wood2:#8b5530;--ink:#fff6e6;--mute:#b9cdd3;--green:#5cc46a}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--night)}
+body{margin:0;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:relative;background:radial-gradient(120% 80% at 50% 0%,#1d4a59 0%,var(--night) 70%);padding:0 max(3vw,12px) 0;overflow:hidden}
+.lanterns{display:block;width:100%;height:86px;margin:0 auto;max-width:1180px}
+.awn{height:26px;background:repeating-linear-gradient(90deg,var(--red) 0 44px,var(--paper) 44px 88px);border-radius:0 0 14px 14px;max-width:1180px;margin:0 auto;box-shadow:0 8px 0 -2px rgba(0,0,0,.25)}
+.hud{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:14px 4px 6px}
+.hud h1{font-size:clamp(32px,5vw,50px);color:var(--amber);text-shadow:0 3px 0 var(--red2)}
+.hud h1 small{display:block;font:700 14px Nunito;color:var(--mute);text-shadow:none;margin-top:2px}
+.hud .back{color:var(--mute);font-size:14px;text-decoration:none}
+.meters{display:flex;flex-wrap:wrap;gap:8px}
+.m{background:rgba(0,0,0,.28);border:1px solid #2b5664;border-radius:14px;padding:6px 14px;min-width:84px;text-align:center}
+.m b{display:block;font:800 24px/1.1 "Baloo 2";color:var(--paper)}
+.m span{font-size:13px;color:var(--mute)}
+#stars{letter-spacing:2px;color:var(--amber)}
+</style>
+<header class="sky">
+ <svg class="lanterns" viewBox="0 0 1180 86" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+  <defs><radialGradient id="glow"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient></defs>
+  <path d="M0 12 Q295 44 590 14 T1180 12" fill="none" stroke="#0a1a21" stroke-width="2"/>
+  <g id="lant"></g>
+ </svg>
+ <div class="hud">
+  <div><a class="back" href="/">← Bryan Huynh</a><h1>Phở Rush<small>Night market stall · 2-minute shift</small></h1></div>
+  <div class="meters">
+   <div class="m"><b id="hScore">$0</b><span>Earned</span></div>
+   <div class="m"><b id="hTime">2:00</b><span>Shift left</span></div>
+   <div class="m"><b id="hStreak">0</b><span>Streak</span></div>
+   <div class="m"><b id="stars">★★★★★</b><span>Reputation</span></div>
+  </div>
+ </div>
+ <div class="awn"></div>
+</header>
+
+<style>
+.stage{background:var(--night2);padding:18px max(3vw,12px) 0}
+.seats{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.seat{position:relative;min-height:236px;border-radius:18px 18px 0 0;background:linear-gradient(#1b4352,#173a47);border:1px solid #2b5664;border-bottom:0;padding:10px 10px 0;display:flex;flex-direction:column;align-items:center;text-align:center;transition:background .2s}
+.seat.empty{opacity:.55}
+.seat.hit{background:linear-gradient(#2c6a4a,#1d4d38)}
+.seat.miss{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.bub{background:var(--paper);color:#3a2214;border-radius:14px;padding:8px 10px;width:100%;position:relative;min-height:84px}
+.bub::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-top-color:var(--paper);border-bottom:0}
+.bub h3{font-size:17px;color:var(--red2)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;background:#f3e3c4;border-radius:999px;padding:1px 8px 1px 4px}
+.chip i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.2)}
+.chip.ok{background:#cdeec4;text-decoration:line-through;text-decoration-color:#3a8a3a}
+.face{width:96px;height:96px;margin-top:12px;display:block}
+.pat{width:80%;height:8px;border-radius:4px;background:#0c2129;overflow:hidden;margin:6px 0 8px}
+.pat div{height:100%;border-radius:4px;background:var(--green)}
+.serve{position:absolute;inset:0;border:0;background:transparent;border-radius:18px 18px 0 0}
+.key{position:absolute;bottom:8px;left:10px;font:800 13px Nunito;color:var(--mute);background:rgba(0,0,0,.3);border-radius:6px;padding:0 6px;z-index:1}
+.waiting{margin:auto;color:var(--mute);font-weight:700;padding-bottom:30px}
+.pop{position:absolute;top:40%;left:50%;transform:translate(-50%,0);font:800 26px "Baloo 2";color:var(--amber);text-shadow:0 2px 0 #000;pointer-events:none;animation:up 1s forwards}
+@keyframes up{to{transform:translate(-50%,-60px);opacity:0}}
+@media(max-width:560px){.seat{min-height:200px;padding:8px 6px 0}.bub h3{font-size:15px}.chip{font-size:12px;padding:1px 6px 1px 3px}.face{width:70px;height:70px}}
+</style>
+<section class="stage" aria-label="Customers">
+ <div class="seats" id="seats"></div>
+</section>
+
+<style>
+.counter{background:linear-gradient(var(--wood2),var(--wood) 30px);border-top:6px solid #a86a3c;padding:18px max(3vw,12px) 28px}
+.work{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:20px;align-items:start}
+@media(max-width:820px){.work{grid-template-columns:minmax(0,1fr);gap:12px}.bowlbox{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;padding:6px 10px;text-align:left}#bowl{max-width:200px;grid-row:span 2}.bowlbox p{margin:0;font-size:14px}.bowlbox .acts{justify-content:flex-start}.btn{min-height:44px;padding:6px 12px;font-size:14px}}
+@media(max-width:560px){.ings{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ing{padding:5px 6px;gap:5px;min-height:56px}.ing svg{width:22px;height:22px}.ing b{font-size:14px}.ing small{font-size:12px}.ing kbd{display:none}.key{display:none}}
+.bowlbox{background:rgba(0,0,0,.18);border-radius:20px;padding:10px 12px 14px;text-align:center}
+#bowl{width:100%;max-width:380px;height:auto;display:block;margin:0 auto}
+.bowlbox p{margin:4px 0 10px;color:#f3dcc0;font-weight:700;min-height:24px}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{min-height:48px;padding:8px 18px;border-radius:14px;border:0;font-weight:800;background:var(--paper);color:#3a2214;box-shadow:0 4px 0 #c9a77c}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c9a77c}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 4px 0 var(--red2)}
+.pantry h3{font:800 15px Nunito;color:#f3dcc0;margin:0 0 6px}
+.grp{margin-bottom:12px}
+.ings{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.ing{position:relative;min-height:62px;border-radius:14px;border:2px solid transparent;background:#fff1da;color:#3a2214;display:flex;align-items:center;gap:8px;padding:6px 10px;text-align:left;box-shadow:0 3px 0 #c9a77c}
+.ing:active{transform:translateY(2px);box-shadow:0 1px 0 #c9a77c}
+.ing[aria-pressed=true]{border-color:var(--red);background:#ffe1c9}
+.ing svg{flex:none;width:30px;height:30px}
+.ing b{display:block;font-size:15px;line-height:1.1}
+.ing small{display:block;font-size:13px;color:#7a5a44;line-height:1.2}
+.ing kbd{position:absolute;top:3px;right:6px;font:700 12px Nunito;color:#a07a5a}
+</style>
+<section class="counter" aria-label="Your station">
+ <div class="work">
+  <div class="bowlbox">
+   <svg id="bowl" viewBox="0 0 320 200" role="img" aria-label="Your bowl">
+    <ellipse cx="160" cy="186" rx="118" ry="11" fill="#000" opacity=".25"/>
+    <path d="M28 86 Q34 182 160 184 Q286 182 292 86 Z" fill="#fbf4e8"/>
+    <path d="M28 86 Q34 182 160 184 Q200 183 228 172 Q120 168 62 96 Z" fill="#e6dccb"/>
+    <path d="M44 120 Q160 150 276 120" fill="none" stroke="#2f6fb0" stroke-width="5"/>
+    <path d="M50 134 Q160 162 270 134" fill="none" stroke="#2f6fb0" stroke-width="2"/>
+    <ellipse cx="160" cy="86" rx="132" ry="34" fill="#fbf4e8" stroke="#d8ccb8" stroke-width="2"/>
+    <ellipse cx="160" cy="88" rx="118" ry="27" fill="#ece1cf"/>
+    <g id="L"></g>
+   </svg>
+   <p id="bowlTxt">Pick a broth to start</p>
+   <div class="acts"><button class="btn red" id="trash" type="button">Dump bowl</button></div>
+  </div>
+  <div class="pantry" id="pantry"></div>
+ </div>
+</section>
+
+<style>
+.over{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:rgba(6,18,24,.78);padding:16px}
+.over[hidden]{display:none}
+.card{background:var(--paper);color:#3a2214;border-radius:24px;padding:26px 24px;max-width:460px;width:100%;text-align:center;box-shadow:0 10px 0 var(--red2),0 30px 60px rgba(0,0,0,.5)}
+.card h2{font-size:clamp(34px,6vw,46px);color:var(--red)}
+.card p{margin:10px 0}
+.card ol{text-align:left;margin:12px 0 16px;padding-left:22px}
+.card .big{font:800 44px "Baloo 2";color:var(--red2)}
+.card .row{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:#7a5a44;font-weight:700}
+.card .btn{background:var(--red);color:#fff;box-shadow:0 4px 0 var(--red2);font-size:18px;padding:10px 28px;margin-top:8px}
+</style>
+<div class="over" id="ov">
+ <div class="card" id="card">
+  <h2>Phở Rush</h2>
+  <p>Your stall just opened. Hungry customers are lining up.</p>
+  <ol>
+   <li>Read each order bubble.</li>
+   <li>Build the bowl: one broth, one meat, then any toppings asked for. Nothing extra.</li>
+   <li>Tap the customer (or press Q, W, E) to serve.</li>
+  </ol>
+  <p>Fast service earns tips and streaks. Wrong bowls and walkouts cost a reputation star.</p>
+  <button class="btn" id="start" type="button">Open the stall</button>
+ </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ING=[
+ {id:'bo',g:'b',vn:'Nước bò',en:'Beef broth',c:'#b8662a'},
+ {id:'gab',g:'b',vn:'Nước gà',en:'Chicken broth',c:'#e6bd5c'},
+ {id:'tai',g:'m',vn:'Tái',en:'Rare steak',c:'#d9546b'},
+ {id:'chin',g:'m',vn:'Chín',en:'Brisket',c:'#8a5236'},
+ {id:'ga',g:'m',vn:'Gà',en:'Chicken',c:'#f1dcae'},
+ {id:'que',g:'t',vn:'Húng quế',en:'Thai basil',c:'#3f9a3c'},
+ {id:'gia',g:'t',vn:'Giá',en:'Bean sprouts',c:'#efe9c6'},
+ {id:'chanh',g:'t',vn:'Chanh',en:'Lime',c:'#9fd04a'},
+ {id:'ot',g:'t',vn:'Ớt',en:'Chili',c:'#e2402f'},
+ {id:'hoi',g:'t',vn:'Tương đen',en:'Hoisin',c:'#4a2a1c'},
+ {id:'sri',g:'t',vn:'Tương ớt',en:'Sriracha',c:'#f0562d'}
+];
+const KEYS=['1','2','3','4','5','6','7','8','9','0','-'];
+const BY=Object.fromEntries(ING.map(i=>[i.id,i]));
+const SHIFT=120,SKIN=['#f6d2b0','#e8b48a','#c98d62','#9c6a44','#6e4a30'],HAIR=['#1d1410','#3b2416','#6b4026','#c9c2b8','#d8a04a'],SHIRT=['#2f6fb0','#e2402f','#3f9a3c','#f2b441','#7d4fb0','#1f8f8a'];
+let best=0;try{best=+localStorage.getItem('phorush.best')||0}catch(e){}
+let G=null,bowl={b:null,m:null,t:new Set()},raf=0,last=0;
+
+// lanterns
+$('lant').innerHTML=Array.from({length:9},(_,i)=>{const x=65+i*131,y=12+Math.sin(i/8*Math.PI)*28*(i%2?1:.85);return `<g transform="translate(${x} ${y})"><circle r="34" fill="url(#glow)" cy="26"/><line y2="8" stroke="#0a1a21" stroke-width="2"/><rect x="-6" y="6" width="12" height="5" rx="2" fill="#f2b441"/><ellipse cy="26" rx="17" ry="16" fill="${i%3===1?'#f2b441':'#e2402f'}"/><path d="M-17 26 Q0 34 17 26 M-14 18 Q0 12 14 18" stroke="rgba(0,0,0,.25)" fill="none"/><ellipse cy="22" cx="-6" rx="5" ry="7" fill="#fff" opacity=".25"/><rect x="-6" y="40" width="12" height="4" rx="2" fill="#f2b441"/><line y1="44" y2="56" stroke="#f2b441" stroke-width="2"/></g>`}).join('');
+
+// pantry
+const icon=i=>{const c=i.c;if(i.g==='b')return `<svg viewBox="0 0 30 30"><path d="M3 13 Q4 26 15 26 Q26 26 27 13Z" fill="#fbf4e8" stroke="#d8ccb8"/><ellipse cx="15" cy="13" rx="12" ry="4" fill="${c}"/></svg>`;
+ if(i.g==='m')return `<svg viewBox="0 0 30 30"><path d="M5 18 Q8 8 18 9 Q26 10 25 16 Q22 23 12 23 Q5 22 5 18Z" fill="${c}" stroke="rgba(0,0,0,.25)"/><path d="M9 16 Q15 12 21 14" stroke="rgba(255,255,255,.5)" fill="none"/></svg>`;
+ return `<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" fill="${c}" stroke="rgba(0,0,0,.2)"/><circle cx="11" cy="11" r="3" fill="#fff" opacity=".35"/></svg>`};
+const grp=[['b','Broth · pick one'],['m','Meat · pick one'],['t','Toppings · as ordered']];
+$('pantry').innerHTML=grp.map(([g,t])=>`<div class="grp"><h3>${t}</h3><div class="ings">${ING.map((i,k)=>i.g===g?`<button class="ing" type="button" data-id="${i.id}" aria-pressed="false">${icon(i)}<span><b>${i.vn}</b><small>${i.en}</small></span><kbd>${KEYS[k]}</kbd></button>`:'').join('')}</div></div>`).join('');
+
+// bowl layers
+const leaf=(x,y,r)=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M0 0 Q8 -9 18 0 Q8 9 0 0Z" fill="#3f9a3c" stroke="#2a6e28" stroke-width="1"/>`;
+const slice=(x,y,r,c)=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M-16 -5 Q0 -11 16 -5 L14 5 Q0 1 -14 6Z" fill="${c}" stroke="rgba(0,0,0,.2)"/>`;
+const LAY={
+ tai:[[-50,0,-8],[-20,-8,6],[14,-2,-4],[44,-6,10]].map(([x,y,r])=>slice(160+x,90+y,r,'#d9546b')).join(''),
+ chin:[[-46,2,8],[-14,-6,-6],[18,0,5],[48,-4,-10]].map(([x,y,r])=>slice(160+x,90+y,r,'#8a5236')).join(''),
+ ga:[[-40,-2],[-12,-8],[16,0],[40,-6],[0,6]].map(([x,y])=>`<path d="M${160+x-14} ${90+y} q7 -6 14 0 q7 6 14 0" stroke="#f1dcae" stroke-width="7" stroke-linecap="round" fill="none"/>`).join(''),
+ que:leaf(70,78,-20)+leaf(84,92,20)+leaf(222,74,-160)+leaf(236,88,150),
+ gia:[0,1,2,3,4,5].map(k=>`<path d="M${108+k*6} ${70+k%2*4} q6 10 2 22" stroke="#efe9c6" stroke-width="3" stroke-linecap="round" fill="none"/>`).join(''),
+ chanh:`<path d="M232 96 A20 20 0 0 1 262 80 L246 98Z" fill="#9fd04a" stroke="#5e8a22" stroke-width="2"/><path d="M236 94 L250 86" stroke="#d9f2a2" stroke-width="2"/>`,
+ ot:[[120,100],[136,104],[186,102],[200,96],[172,108]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="#e2402f" stroke-width="3"/>`).join(''),
+ hoi:`<path d="M96 104 q14 -10 28 0 t28 0" stroke="#4a2a1c" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+ sri:`<path d="M168 112 q14 -10 28 0 t28 0" stroke="#f0562d" stroke-width="5" fill="none" stroke-linecap="round"/>`
+};
+function drawBowl(){
+ let o='';
+ if(bowl.b){const c=BY[bowl.b].c;o+=`<ellipse cx="160" cy="90" rx="114" ry="24" fill="${c}"/><ellipse cx="128" cy="84" rx="40" ry="6" fill="#fff" opacity=".18"/>`;
+  o+=[0,1,2,3,4,5,6].map(k=>`<path d="M${70+k*26} ${98-(k%2)*6} q10 -14 20 0 t20 0" stroke="#fffaf0" stroke-width="3.5" fill="none" opacity=".9"/>`).join('');}
+ if(bowl.m)o+=LAY[bowl.m];
+ for(const t of bowl.t)o+=LAY[t];
+ if(!bowl.b)o+=`<text x="160" y="94" text-anchor="middle" font-size="14" fill="#a8977f" font-family="Nunito" font-weight="700">empty bowl</text>`;
+ $('L').innerHTML=o;
+ const n=[bowl.b,bowl.m,...bowl.t].filter(Boolean).map(id=>BY[id].vn);
+ $('bowlTxt').textContent=n.length?n.join(' · '):'Pick a broth to start';
+ for(const b of document.querySelectorAll('.ing')){const id=b.dataset.id;b.setAttribute('aria-pressed',bowl.b===id||bowl.m===id||bowl.t.has(id))}
+}
+function pick(id){
+ if(!G||!G.run)return;const i=BY[id];
+ if(i.g==='b')bowl.b=bowl.b===id?null:id;else if(i.g==='m')bowl.m=bowl.m===id?null:id;else bowl.t.has(id)?bowl.t.delete(id):bowl.t.add(id);
+ drawBowl();renderSeats(false);
+}
+const dump=()=>{bowl={b:null,m:null,t:new Set()};drawBowl();renderSeats(false)};
+
+// customers
+const R=a=>a[Math.floor(Math.random()*a.length)];
+function face(c,mood){
+ const mouth=mood>.55?'M-10 14 Q0 24 10 14':mood>.25?'M-9 17 L9 17':'M-10 21 Q0 12 10 21';
+ const brow=mood>.25?'':`<path d="M-17 -6 L-7 -2 M17 -6 L7 -2" stroke="#1d1410" stroke-width="3" stroke-linecap="round"/>`;
+ const hat=c.hat?`<path d="M-44 -16 L0 -52 L44 -16 Q0 -8 -44 -16Z" fill="#e8c98a" stroke="#b8935a" stroke-width="2"/><path d="M-22 -34 L22 -34 M-33 -25 L33 -25" stroke="#c9a868" stroke-width="1.5"/>`:`<path d="M-28 -6 Q-30 -36 0 -36 Q30 -36 28 -6 Q20 -24 0 -24 Q-14 -24 -28 -6Z" fill="${c.hair}"/>`;
+ return `<svg class="face" viewBox="-50 -56 100 106"><path d="M-36 50 Q-36 26 0 26 Q36 26 36 50Z" fill="${c.shirt}"/><circle r="30" fill="${c.skin}"/>${hat}<circle cx="-11" cy="0" r="4" fill="#1d1410"/><circle cx="11" cy="0" r="4" fill="#1d1410"/>${brow}<circle cx="-20" cy="10" r="5" fill="#e2402f" opacity=".18"/><circle cx="20" cy="10" r="5" fill="#e2402f" opacity=".18"/><path d="${mouth}" stroke="#1d1410" stroke-width="3" fill="${mood>.55?'#7a2a1c':'none'}" stroke-linecap="round"/></svg>`;
+}
+function newOrder(){
+ const b=Math.random()<.7?'bo':'gab',m=b==='bo'?R(['tai','chin','tai','chin','ga']):R(['ga','ga','tai']);
+ const tops=ING.filter(i=>i.g==='t').map(i=>i.id).sort(()=>Math.random()-.5),k=Math.min(4,Math.floor(Math.random()*(2+G.level*.6)));
+ const pat=Math.max(11,26-G.level*1.6);
+ return {b,m,t:new Set(tops.slice(0,k)),pat,left:pat,skin:R(SKIN),hair:R(HAIR),shirt:R(SHIRT),hat:Math.random()<.25,id:Math.random()};
+}
+const oname=o=>`Phở ${o.b==='gab'&&o.m==='ga'?'gà':o.b==='gab'?'gà '+BY[o.m].vn.toLowerCase():'bò '+(o.m==='ga'?'gà':BY[o.m].vn.toLowerCase())}`;
+function renderSeats(full){
+ G.seats.forEach((o,i)=>{
+  const el=$('seat'+i);
+  if(!o){if(full||!el.classList.contains('empty')){el.className='seat empty';el.innerHTML=`<span class="key">${'QWE'[i]}</span><span class="waiting">Open seat</span>`}return}
+  const has=id=>bowl.b===id||bowl.m===id||bowl.t.has(id);
+  const chips=[o.b,o.m,...o.t].map(id=>`<span class="chip${has(id)?' ok':''}"><i style="background:${BY[id].c}"></i>${BY[id].vn}</span>`).join('');
+  if(full||el.dataset.oid!==String(o.id)){el.className='seat';el.dataset.oid=o.id;el.innerHTML=`<span class="key">${'QWE'[i]}</span><div class="bub"><h3>${oname(o)}</h3><div class="chips">${chips}</div></div><span class="fc"></span><div class="pat"><div></div></div><button class="serve" type="button" aria-label="Serve customer ${i+1}"></button>`;el._mood=-1}
+  else el.querySelector('.chips').innerHTML=chips;
+ });
+}
+function tickSeats(){
+ G.seats.forEach((o,i)=>{if(!o)return;const el=$('seat'+i),f=o.left/o.pat,bar=el.querySelector('.pat div');
+  bar.style.width=(f*100)+'%';bar.style.background=f>.5?'#5cc46a':f>.25?'#f2b441':'#e2402f';
+  const md=f>.55?2:f>.25?1:0;if(el._mood!==md){el._mood=md;el.querySelector('.fc').innerHTML=face(o,f)}});
+}
+function pop(i,txt,col){const el=$('seat'+i),p=document.createElement('div');p.className='pop';p.textContent=txt;if(col)p.style.color=col;el.appendChild(p);setTimeout(()=>p.remove(),1000)}
+function hurt(){G.rep--;G.streak=0;hud();if(G.rep<=0)end()}
+function serve(i){
+ if(!G||!G.run)return;const o=G.seats[i],el=$('seat'+i);if(!o)return;
+ if(!bowl.b||!bowl.m){el.classList.remove('miss');void el.offsetWidth;el.classList.add('miss');$('bowlTxt').textContent='A bowl needs a broth and a meat first';return}
+ const ok=bowl.b===o.b&&bowl.m===o.m&&bowl.t.size===o.t.size&&[...o.t].every(t=>bowl.t.has(t));
+ if(ok){G.streak++;G.served++;const tip=Math.round(8*o.left/o.pat),bonus=Math.min(10,(G.streak-1)*2),gain=10+o.t.size*2+tip+bonus;G.score+=gain;G.tips+=tip;G.bestStreak=Math.max(G.bestStreak,G.streak);G.level=1+Math.floor(G.served/4);
+  G.seats[i]=null;renderSeats(true);const e2=$('seat'+i);e2.classList.add('hit');pop(i,'+$'+gain);setTimeout(()=>e2.classList.remove('hit'),400)}
+ else{G.wrong++;G.seats[i]=null;renderSeats(true);pop(i,'Wrong bowl!','#ff8a78');hurt()}
+ dump();hud();
+}
+function hud(){
+ $('hScore').textContent='$'+G.score;const s=Math.max(0,Math.ceil(G.time));$('hTime').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ $('hStreak').textContent=G.streak+(G.streak>=3?' 🔥':'');$('stars').textContent='★'.repeat(Math.max(0,G.rep))+'☆'.repeat(5-Math.max(0,G.rep));
+}
+function loop(t){
+ const dt=Math.min(.1,(t-last)/1000||0);last=t;
+ if(G.run){
+  G.time-=dt;G.spawn-=dt;
+  if(G.spawn<=0){const free=G.seats.map((s,i)=>s?-1:i).filter(i=>i>=0);if(free.length){G.seats[R(free)]=newOrder();renderSeats(false)}G.spawn=Math.max(2.4,6-G.level*.45)*(0.7+Math.random()*.6)}
+  G.seats.forEach((o,i)=>{if(!o)return;o.left-=dt;if(o.left<=0){G.seats[i]=null;G.walk++;renderSeats(true);pop(i,'Walked out','#ff8a78');hurt()}});
+  tickSeats();if(G.time<=0)end();else hud();
+ }
+ raf=requestAnimationFrame(loop);
+}
+function start(){
+ G={run:true,time:SHIFT,spawn:.6,score:0,tips:0,streak:0,bestStreak:0,served:0,wrong:0,walk:0,rep:5,level:1,seats:[null,null,null]};
+ $('ov').hidden=true;dump();renderSeats(true);hud();cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop);
+}
+function end(){
+ if(!G.run)return;G.run=false;hud();const nb=G.score>best;if(nb){best=G.score;try{localStorage.setItem('phorush.best',best)}catch(e){}}
+ const msg=G.rep<=0?'Too many unhappy customers. The stall closed early.':G.served>=20?'The line wrapped around the block. Legendary shift.':G.served>=10?'Solid shift. The regulars will be back.':'Every chef starts somewhere.';
+ $('card').innerHTML=`<h2>${G.rep<=0?'Stall closed':'Shift over'}</h2><p>${msg}</p><div class="big">$${G.score}</div><p>${nb?'New best!':'Best: $'+best}</p><div class="row"><span>${G.served} bowls served</span><span>$${G.tips} in tips</span><span>Best streak ${G.bestStreak}</span><span>${G.walk} walkouts</span></div><button class="btn" id="again" type="button">Play again</button>`;
+ $('ov').hidden=false;$('again').addEventListener('click',start);$('again').focus();
+}
+function pause(){if(G&&G.run){G.run=false;$('card').innerHTML=`<h2>Paused</h2><p>Your customers are waiting.</p><button class="btn" id="res" type="button">Back to the stall</button>`;$('ov').hidden=false;$('res').addEventListener('click',()=>{$('ov').hidden=true;G.run=true;last=performance.now()});$('res').focus()}}
+
+$('seats').innerHTML=[0,1,2].map(i=>`<div class="seat empty" id="seat${i}"></div>`).join('');
+$('seats').addEventListener('click',e=>{const s=e.target.closest('.seat');if(s)serve(+s.id.slice(4))});
+$('pantry').addEventListener('click',e=>{const b=e.target.closest('.ing');if(b)pick(b.dataset.id)});
+$('trash').addEventListener('click',dump);
+$('start').addEventListener('click',start);
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(!$('ov').hidden){return}
+ const k=e.key.toLowerCase(),ix=KEYS.indexOf(k);
+ if(ix>=0){pick(ING[ix].id);e.preventDefault()}
+ else if('qwe'.includes(k)&&k){serve('qwe'.indexOf(k));e.preventDefault()}
+ else if(k==='backspace'||k==='delete'){dump();e.preventDefault()}
+ else if(k==='escape'||k==='p')pause();
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+window.claude?.hot?.snapshot?.(()=>({best}));
+G={run:false,time:SHIFT,score:0,streak:0,rep:5,seats:[null,null,null]};renderSeats(true);hud();drawBowl();
+}
+</script>
+</body>
+</html>

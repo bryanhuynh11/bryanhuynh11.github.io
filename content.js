@@ -100,6 +100,14 @@ const PROJECTS = [
     links: [{ label: "Try it live", href: "https://bryanhuynh11.github.io/options-lab/" }],
   },
   {
+    title: "Phở Rush",
+    badge: "Play it",
+    cats: ["web"],
+    desc: "A fast cooking arcade game set at a Little Saigon-style night-market stall. Customers arrive with phở orders and you build each bowl (broth, meat, toppings) before their patience runs out, earning tips and streak bonuses as the shift speeds up. Hand-drawn SVG customers and a layered bowl, bilingual Vietnamese and English ingredients, keyboard and touch controls, and a saved high score.",
+    stack: ["JavaScript", "SVG", "Game loop", "Responsive UI"],
+    links: [{ label: "Play it", href: "https://bryanhuynh11.github.io/pho-rush/" }],
+  },
+  {
     title: "ACE PO3",
     badge: "Open source",
     cats: ["finance"],

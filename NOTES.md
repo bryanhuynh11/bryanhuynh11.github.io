@@ -66,3 +66,7 @@ Running log of what I asked the chat AI for and what changed. Newest entries at 
 ## 2026-12-13 — Options Lab
 - **Asked:** another quant artifact, with a better UI this time, then add it to the portfolio.
 - **Added:** `options-lab/index.html`, a Black-Scholes pricer and strategy visualizer (presets, editable legs, hover payoff chart, what-if time and volatility, Greeks charts, put-call parity check), plus an "Options Lab" card in Projects.
+
+## 2026-12-13 — Phở Rush
+- **Asked:** change it up with a non-quant artifact, then add it to the portfolio.
+- **Added:** `pho-rush/index.html`, a night-market phở cooking game (order bubbles, layered SVG bowl, patience timers, tips and streaks, reputation stars, bilingual ingredients, keyboard and touch), plus a "Phở Rush" card in Projects.
