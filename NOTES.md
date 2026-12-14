@@ -56,3 +56,9 @@ Running log of what I asked the chat AI for and what changed. Newest entries at 
 ## 2026-10-11 — Session 2
 - **Asked:** use my name, Bryan, on the site instead of Ace.
 - **Changed:** hero now says "Hi, I'm Bryan"; page title, link-preview text, About intro, footer, README, and `SITE.name` in `content.js` all say Bryan Huynh. The Ace-local project keeps its name.
+
+---
+
+## 2026-12-13 — Edge Lab
+- **Asked:** build something quant, then put it on the portfolio.
+- **Added:** `edge-lab/index.html`, a Monte Carlo risk simulator (pass/blow-up odds for a prop eval, drawdown histograms, sizing sweep, expectancy and Kelly, bootstrap from real trades), plus an "Edge Lab" card at the top of Projects in `content.js`.

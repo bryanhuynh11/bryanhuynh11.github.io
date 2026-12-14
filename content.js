@@ -84,6 +84,14 @@ const ARTIFACTS = [
 /* ---------- Projects (filter tags: finance, ai, web, data) ---------- */
 const PROJECTS = [
   {
+    title: "Edge Lab",
+    badge: "Live",
+    cats: ["finance", "data"],
+    desc: "A Monte Carlo risk simulator for trading strategies. Enter a win rate, reward-to-risk, sizing, and a prop-firm target and trailing drawdown, and it runs thousands of seeded trade sequences to estimate pass and blow-up odds with confidence intervals, drawdown distributions, expectancy after costs, and Kelly sizing. A sizing sweep finds the risk per trade that passes most often, and it can bootstrap from your own trade history.",
+    stack: ["JavaScript", "Monte Carlo", "Statistics", "SVG"],
+    links: [{ label: "Try it live", href: "https://bryanhuynh11.github.io/edge-lab/" }],
+  },
+  {
     title: "ACE PO3",
     badge: "Open source",
     cats: ["finance"],
