@@ -70,13 +70,13 @@ const ARTIFACTS = [
   {
     n: 5,
     theme: "The Moonshot",
-    status: "progress", // "shipped", "progress", or "idea"
+    status: "shipped", // "shipped", "progress", or "idea"
     title: "Coach: calisthenics & MMA progression app",
     link: "https://bryanhuynh11.github.io/coach/",
     linkLabel: "Try the live app",
-    links: [{ href: "https://bryanhuynh11.github.io/coach-beta/", label: "Try the UI beta" }],
+    links: [{ href: "https://github.com/bryanhuynh11/coach-app", label: "Code, plan and log" }],
     reflection:
-      "Week 6 check-in: I switched my moonshot to something I'll use every week, a training app with five skill ladders (push, pull, legs, core, MMA conditioning), meal targets and prep, and an AI coach that sees my levels and saves notes about me to use later. I started with scaffolding rather than features: a plan split into four milestones, a CLAUDE.md for the agent, and a log in the repo. One design choice I'm happy with is that the app decides level-ups with a fixed rule and Claude only coaches, so the core loop stays testable. v0 is live with data saved in the browser. Next is accounts and a database so friends can use it, then a coach that builds weekly programs, checked against an eval set.",
+      "Final: Coach is live as one app. A two-minute starting test places you on five skill ladders (push, pull, legs, core, MMA conditioning), and two clean sessions at a level unlock the next one, with a level-up screen you can share. It also has XP, ranks and streaks, a daily recovery check-in, a round timer that calls combos out loud, meal targets, a backup of your data, and you can install it on your phone. The rule I kept from week 1: the app decides progress with fixed rules covered by 33 tests, and the AI coach only explains. What I'd do differently is test with people sooner. I built faster than I got feedback, and accounts aren't connected on the live site yet, so real users and sign-in come first after this class.",
     tags: ["Next.js", "TypeScript", "Claude API", "GitHub Pages"],
   },
 ];

@@ -1,0 +1,15 @@
+{
+  "name": "Coach — calisthenics & MMA",
+  "short_name": "Coach",
+  "description": "Level up calisthenics skills, train rounds with combo calls, and plan meals.",
+  "start_url": "/coach/",
+  "scope": "/coach/",
+  "display": "standalone",
+  "background_color": "#0f0f11",
+  "theme_color": "#0f0f11",
+  "icons": [
+    { "src": "/coach/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/coach/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/coach/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
